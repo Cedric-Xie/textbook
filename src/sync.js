@@ -24,7 +24,7 @@
     const where={};
     S.WEEKS.forEach(w=>S.daysOf(w).forEach((day,i)=>{const md=mdOf(w.start,i);day.forEach(t=>{where[t.id]=md})}));
     let sig="";
-    B.ALL.forEach(tp=>{if(!tp.d0)return;const id=link[tp.id];tp.d=(id&&where[id])||tp.d0;sig+=tp.d});
+    B.ALL.forEach(tp=>{if(!tp.d0)return;const id=link[tp.id];tp.d=id?(where[id]||null):tp.d0;sig+=tp.d});
     if(sig!==last){last=sig;B.openToday();B.rerender()}
   }
   S.subs.push(sync);sync();
